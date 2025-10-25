@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi - Jaringan Komputer & Internet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(0,0,0,0.1);
+            animation: slideDownHeader 1s ease-out;
+        }
+        
+        @keyframes slideDownHeader {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            overflow: hidden;
+            border-right: 4px solid rgba(255,255,255,0.75);
+            white-space: nowrap;
+            margin: 0 auto 10px;
+            letter-spacing: 0.15em;
+            animation: typingHeader 3.5s steps(40, end), blinkCaret 0.75s step-end infinite, colorShift 4s ease-in-out infinite;
+        }
+        
+        @keyframes typingHeader {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blinkCaret {
+            from, to { border-color: transparent; }
+            50% { border-color: rgba(255,255,255,0.75); }
+        }
+        
+        @keyframes colorShift {
+            0%, 100% { color: white; }
+            50% { color: #ffd700; }
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            animation: fadeInUp 2s ease-out 3.5s both, float 3s ease-in-out 5s infinite;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .nav-container {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            animation: slideInNav 1s ease-out 1s both;
+        }
+        
+        @keyframes slideInNav {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .nav-container a {
+            text-decoration: none;
+        }
+        
+        .nav-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: slideInBtn 0.6s ease-out both;
+            animation-delay: calc(var(--btn-index) * 0.1s);
+            display: inline-block;
+        }
+        
+        .nav-container a:nth-child(1) .nav-btn { --btn-index: 1; }
+        .nav-container a:nth-child(2) .nav-btn { --btn-index: 2; }
+        .nav-container a:nth-child(3) .nav-btn { --btn-index: 3; }
+        .nav-container a:nth-child(4) .nav-btn { --btn-index: 4; }
+        .nav-container a:nth-child(5) .nav-btn { --btn-index: 5; }
+        
+        @keyframes slideInBtn {
+            from {
+                transform: translateY(-50px) rotate(-10deg);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+        }
+        
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+        
+        .nav-btn:hover, .nav-btn.active {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px 0;
+            color: #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: slideInCard 0.8s ease-out;
+        }
+        
+        @keyframes slideInCard {
+            from {
+                transform: translateY(50px) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .card h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-align: center;
+            animation: bounceIn 1s ease-out;
+        }
+        
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .card-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+            animation: fadeInUp 1.5s ease-out;
+        }
+        
+        .materi-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin: 40px 0;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .button-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .materi-btn-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 30px;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            animation: slideInUp 0.6s ease-out both;
+            animation-delay: calc(var(--i) * 0.15s);
+        }
+        
+        .button-row .materi-btn-card:nth-child(1) { --i: 1; }
+        .button-row .materi-btn-card:nth-child(2) { --i: 2; }
+        
+        @keyframes slideInUp {
+            from {
+                transform: translateY(100px) rotateX(-20deg);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) rotateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .materi-btn-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+        
+        .materi-btn-card:hover::before {
+            left: 100%;
+        }
+        
+        .materi-btn-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            animation: glow 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% { 
+                box-shadow: 0 20px 50px rgba(0,0,0,0.4); 
+            }
+            50% { 
+                box-shadow: 0 20px 50px rgba(255,255,255,0.4), 0 0 40px rgba(102,126,234,0.6); 
+            }
+        }
+        
+        .materi-btn-card .icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: block;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        
+        .materi-btn-card:hover .icon {
+            animation: bounce 0.6s ease;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .materi-btn-card h3 {
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .materi-btn-card p {
+            font-size: 1em;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideDown 0.4s ease;
+            color: #333;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            line-height: 1;
+        }
+        
+        .close:hover {
+            color: #667eea;
+            transform: rotate(90deg);
+        }
+        
+        .modal-content h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        
+        .modal-content h3 {
+            color: #667eea;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .modal-content ul {
+            margin-left: 25px;
+            line-height: 2;
+        }
+        
+        .modal-content li {
+            margin: 10px 0;
+            color: #555;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+        }
+        
+        .download-btn {
+            background: #28a745;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 20px 10px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .download-btn:hover {
+            background: #218838;
+            transform: scale(1.05);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .nav-btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+            
+            .button-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 25px;
+                margin: 10% auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📚 Materi Pembelajaran</h1>
+        <p>Jaringan Komputer & Internet - Bab 8</p>
+    </div>
+
+    <div class="nav-container">
+        <a href="index.html"><button class="nav-btn">🏠 Beranda</button></a>
+        <a href="materi.html"><button class="nav-btn active">📚 Materi</button></a>
+        <a href="game.html"><button class="nav-btn">🎮 Game</button></a>
+        <a href="tugas.html"><button class="nav-btn">📝 Tugas</button></a>
+        <a href="evaluasi.html"><button class="nav-btn">📊 Evaluasi</button></a>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>🎯 Sumber Belajar</h2>
+            <p class="card-subtitle">Pilih sumber belajar yang kamu butuhkan untuk memahami materi Jaringan Komputer</p>
+            
+            <div class="materi-buttons">
+                <!-- Baris Pertama - 2 Tombol Atas -->
+                <div class="button-row">
+                    <button class="materi-btn-card" onclick="openModal('tujuan')">
+                        <span class="icon">🎯</span>
+                        <h3>Tujuan Pembelajaran</h3>
+                        <p>Capaian pembelajaran yang akan dicapai dalam bab ini</p>
+                    </button>
+                    
+                    <button class="materi-btn-card" onclick="openModal('buku')">
+                        <span class="icon">📖</span>
+                        <h3>Buku Siswa</h3>
+                        <p>Buku pegangan siswa untuk pembelajaran mandiri</p>
+                    </button>
+                </div>
+                
+                <!-- Baris Kedua - 2 Tombol Bawah -->
+                <div class="button-row">
+                    <button class="materi-btn-card" onclick="openModal('video')">
+                        <span class="icon">🎥</span>
+                        <h3>Video Pembelajaran</h3>
+                        <p>Video tutorial interaktif tentang jaringan komputer</p>
+                    </button>
+                    
+                    <button class="materi-btn-card" onclick="openModal('presentasi')">
+                        <span class="icon">📊</span>
+                        <h3>Materi Presentasi</h3>
+                        <p>Slide presentasi lengkap untuk pembelajaran</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tujuan Pembelajaran -->
+    <div id="tujuanModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('tujuan')">&times;</span>
+            <h2>🎯 Tujuan Pembelajaran</h2>
+            
+            <h3>Kompetensi Dasar</h3>
+            <ul>
+                <li>Memahami konsep dasar jaringan komputer dan internet</li>
+                <li>Mengidentifikasi jenis-jenis jaringan komputer</li>
+                <li>Menjelaskan fungsi perangkat-perangkat jaringan</li>
+                <li>Memahami protokol-protokol dalam jaringan</li>
+                <li>Menerapkan prinsip keamanan jaringan</li>
+            </ul>
+            
+            <h3>Tujuan Pembelajaran</h3>
+            <p>Setelah mempelajari materi ini, siswa diharapkan mampu:</p>
+            <ul>
+                <li><strong>Kognitif:</strong>
+                    <ul>
+                        <li>Menjelaskan pengertian jaringan komputer</li>
+                        <li>Membedakan jenis-jenis jaringan (LAN, MAN, WAN)</li>
+                        <li>Mengidentifikasi topologi jaringan</li>
+                        <li>Menjelaskan fungsi protokol TCP/IP</li>
+                        <li>Memahami konsep IP Address</li>
+                    </ul>
+                </li>
+                <li><strong>Afektif:</strong>
+                    <ul>
+                        <li>Menunjukkan sikap kritis terhadap keamanan jaringan</li>
+                        <li>Bertanggung jawab dalam penggunaan internet</li>
+                        <li>Menghargai etika dalam berkomunikasi digital</li>
+                    </ul>
+                </li>
+                <li><strong>Psikomotorik:</strong>
+                    <ul>
+                        <li>Mengkonfigurasi jaringan sederhana</li>
+                        <li>Menggunakan perintah dasar jaringan</li>
+                        <li>Menerapkan keamanan pada jaringan</li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <h3>Indikator Pencapaian</h3>
+            <ul>
+                <li>Siswa dapat menjelaskan konsep jaringan komputer dengan benar</li>
+                <li>Siswa dapat membedakan minimal 3 jenis jaringan komputer</li>
+                <li>Siswa dapat mengidentifikasi 5 perangkat jaringan dan fungsinya</li>
+                <li>Siswa dapat menjelaskan cara kerja protokol TCP/IP</li>
+                <li>Siswa dapat menerapkan prinsip keamanan jaringan dasar</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Modal Buku Siswa -->
+    <div id="bukuModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('buku')">&times;</span>
+            <h2>📖 Buku Siswa</h2>
+            
+            <h3>Daftar Isi Buku</h3>
+            <ul>
+                <li><strong>Bab 1:</strong> Pengenalan Jaringan Komputer</li>
+                <li><strong>Bab 2:</strong> Jenis-Jenis Jaringan (LAN, MAN, WAN)</li>
+                <li><strong>Bab 3:</strong> Topologi Jaringan</li>
+                <li><strong>Bab 4:</strong> Perangkat Jaringan</li>
+                <li><strong>Bab 5:</strong> Protokol Jaringan</li>
+                <li><strong>Bab 6:</strong> IP Address dan Subnetting</li>
+                <li><strong>Bab 7:</strong> Internet dan World Wide Web</li>
+                <li><strong>Bab 8:</strong> Keamanan Jaringan</li>
+                <li><strong>Lampiran:</strong> Glossary dan Referensi</li>
+            </ul>
+            
+            <h3>Fitur Buku</h3>
+            <ul>
+                <li>✅ Penjelasan konsep dengan bahasa sederhana</li>
+                <li>✅ Ilustrasi dan diagram yang jelas</li>
+                <li>✅ Contoh kasus dan studi kasus</li>
+                <li>✅ Latihan soal di setiap bab</li>
+                <li>✅ Rangkuman materi</li>
+                <li>✅ Tips dan trik praktis</li>
+            </ul>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="https://sman2-lintaubuo.sch.id/wp-content/uploads/2022/02/BAB-5-Jaringan-Komputer-dan-Internet-Siswa.pdf" target="_blank" class="download-btn">📥 Download Buku (PDF)</a>
+                <a href="https://sman2-lintaubuo.sch.id/wp-content/uploads/2022/02/BAB-5-Jaringan-Komputer-dan-Internet-Siswa.pdf" target="_blank" class="download-btn" style="background: #007bff;">👁️ Baca Online</a>
+            </div>
+            
+            <p style="margin-top: 20px; color: #666; text-align: center;">
+                <small>*Buku ini dapat digunakan sebagai panduan belajar mandiri atau rujukan dalam pembelajaran</small>
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal Video Pembelajaran -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('video')">&times;</span>
+            <h2>🎥 Video Pembelajaran</h2>
+
+             <h3>1. Pengenalan Jaringan Komputer & Internet</h3>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/dUxyZe1zsWQ?si=WAu1VjmGjP_eFdYd" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <p style="color: #666; margin: 10px 0;">Video pembelajaran lengkap tentang jaringan komputer dan internet</p>
+            
+            <h3>Playlist Lengkap</h3>
+            <ul>
+                <li>Video 1: Pengenalan Jaringan Komputer (15 menit)</li>
+                <li>Video 2: Perangkat dan Topologi (20 menit)</li>
+                <li>Video 3: Protokol TCP/IP (18 menit)</li>
+                <li>Video 4: IP Address dan DNS (22 menit)</li>
+                <li>Video 5: Internet dan WWW (16 menit)</li>
+                <li>Video 6: Keamanan Jaringan (25 menit)</li>
+            </ul>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="https://youtu.be/dUxyZe1zsWQ" target="_blank" class="download-btn" style="background: #dc3545;">▶️ Tonton di YouTube</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Materi Presentasi -->
+    <div id="presentasiModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('presentasi')">&times;</span>
+            <h2>📊 Materi Presentasi</h2>
+            
+            <h3>Slide Presentasi PowerPoint</h3>
+            <p>Materi presentasi lengkap untuk pembelajaran di kelas atau belajar mandiri</p>
+            
+            <h3>Daftar Slide</h3>
+            <ul>
+                <li><strong>Slide 1-5:</strong> Pengenalan dan Motivasi</li>
+                <li><strong>Slide 6-15:</strong> Konsep Dasar Jaringan Komputer</li>
+                <li><strong>Slide 16-25:</strong> Jenis-Jenis Jaringan</li>
+                <li><strong>Slide 26-35:</strong> Topologi Jaringan</li>
+                <li><strong>Slide 36-45:</strong> Perangkat Jaringan</li>
+                <li><strong>Slide 46-60:</strong> Protokol Jaringan</li>
+                <li><strong>Slide 61-70:</strong> IP Address</li>
+                <li><strong>Slide 71-85:</strong> Internet dan WWW</li>
+                <li><strong>Slide 86-100:</strong> Keamanan Jaringan</li>
+                <li><strong>Slide 101-105:</strong> Rangkuman dan Penutup</li>
+            </ul>
+            
+            <h3>Fitur Presentasi</h3>
+            <ul>
+                <li>✅ 105 slide lengkap dengan animasi</li>
+                <li>✅ Ilustrasi dan diagram berkualitas tinggi</li>
+                <li>✅ Desain modern dan menarik</li>
+                <li>✅ Catatan pembicara di setiap slide</li>
+                <li>✅ Soal latihan interaktif</li>
+                <li>✅ Link ke video dan referensi tambahan</li>
+            </ul>
+            
+     <h3>Format Tersedia</h3>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="https://www.canva.com/design/DAGo7UyYWlc/YioX2oVpz2-p_tHf3Epb6A/view?utm_content=DAGo7UyYWlc&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=ha132171fd4" target="_blank" class="download-btn">📥 Download PPT</a>
+                <a href="https://www.canva.com/design/DAGo7UyYWlc/YioX2oVpz2-p_tHf3Epb6A/view?utm_content=DAGo7UyYWlc&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=ha132171fd4" target="_blank" class="download-btn" style="background: #dc3545;">📥 Download PDF</a>
+                <a href="https://www.canva.com/design/DAGo7UyYWlc/YioX2oVpz2-p_tHf3Epb6A/view?utm_content=DAGo7UyYWlc&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=ha132171fd4" target="_blank" class="download-btn" style="background: #ffc107; color: #333;">📥 Google Slides</a>
+            </div>
+            
+            <p style="margin-top: 20px; color: #666; text-align: center;">
+                <small>*Presentasi dapat disesuaikan sesuai kebutuhan pembelajaran</small>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function openModal(type) {
+            document.getElementById(type + 'Modal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal(type) {
+            document.getElementById(type + 'Modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+        
+        // Close modal with ESC key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modals = document.getElementsByClassName('modal');
+                for (let modal of modals) {
+                    modal.style.display = 'none';
+                }
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Jaringan Komputer & Internet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(to bottom right, #eff6ff, #e0e7ff);
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 768px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            color: #4f46e5;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #4b5563;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .question-number {
+            background: #6366f1;
+            color: white;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .question-text {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1f2937;
+            flex: 1;
+        }
+
+        .options {
+            margin-left: 44px;
+        }
+
+        .option {
+            width: 100%;
+            text-align: left;
+            padding: 16px;
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .option:hover:not(:disabled) {
+            border-color: #a5b4fc;
+            background: #f9fafb;
+        }
+
+        .option.selected {
+            border-color: #6366f1;
+            background: #eef2ff;
+        }
+
+        .option.correct {
+            border-color: #22c55e;
+            background: #f0fdf4;
+        }
+
+        .option.wrong {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .option:disabled {
+            cursor: not-allowed;
+        }
+
+        .option-text {
+            font-weight: 500;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .icon-check {
+            color: #22c55e;
+        }
+
+        .icon-x {
+            color: #ef4444;
+        }
+
+        .result-box {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+            position: sticky;
+            bottom: 24px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.125rem;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .submit-btn.active {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .submit-btn.active:hover {
+            background: #4338ca;
+        }
+
+        .submit-btn:disabled {
+            background: #d1d5db;
+            color: #6b7280;
+            cursor: not-allowed;
+        }
+
+        .result-content {
+            text-align: center;
+        }
+
+        .result-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .result-score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #4f46e5;
+            margin-bottom: 8px;
+        }
+
+        .result-percentage {
+            font-size: 1.25rem;
+            color: #4b5563;
+        }
+
+        .result-message {
+            color: #6b7280;
+            margin-top: 8px;
+            margin-bottom: 16px;
+        }
+
+        .reset-btn {
+            width: 100%;
+            background: #4b5563;
+            color: white;
+            padding: 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.125rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .reset-btn:hover {
+            background: #374151;
+        }
+
+        svg {
+            display: inline-block;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Kuis Jaringan Komputer & Internet</h1>
+            <p>20 Soal Pilihan Ganda</p>
+        </div>
+
+        <div id="questions-container"></div>
+
+        <div class="result-box">
+            <div id="result-box"></div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                q: "Apa kepanjangan dari LAN?",
+                options: ["Local Area Network", "Large Area Network", "Long Access Network", "Limited Area Network"],
+                correct: 0
+            },
+            {
+                q: "Protokol yang digunakan untuk mengirim email adalah?",
+                options: ["FTP", "HTTP", "SMTP", "DNS"],
+                correct: 2
+            },
+            {
+                q: "Berapa jumlah bit dalam alamat IPv4?",
+                options: ["16 bit", "32 bit", "64 bit", "128 bit"],
+                correct: 1
+            },
+            {
+                q: "Perangkat yang berfungsi menghubungkan beberapa jaringan komputer adalah?",
+                options: ["Switch", "Hub", "Router", "Modem"],
+                correct: 2
+            },
+            {
+                q: "Topologi jaringan yang berbentuk cincin adalah?",
+                options: ["Star", "Bus", "Ring", "Mesh"],
+                correct: 2
+            },
+            {
+                q: "Port default untuk protokol HTTP adalah?",
+                options: ["21", "25", "80", "443"],
+                correct: 2
+            },
+            {
+                q: "Apa fungsi utama dari DNS?",
+                options: ["Mengenkripsi data", "Menerjemahkan nama domain ke alamat IP", "Mengirim email", "Mengatur bandwidth"],
+                correct: 1
+            },
+            {
+                q: "Kabel jaringan yang paling umum digunakan untuk LAN adalah?",
+                options: ["Fiber Optic", "Coaxial", "UTP (Unshielded Twisted Pair)", "Serial"],
+                correct: 2
+            },
+            {
+                q: "Model referensi jaringan yang memiliki 7 layer adalah?",
+                options: ["TCP/IP", "OSI", "IEEE", "ARPANET"],
+                correct: 1
+            },
+            {
+                q: "Alamat IP kelas C memiliki oktet pertama dalam rentang?",
+                options: ["1-126", "128-191", "192-223", "224-239"],
+                correct: 2
+            },
+            {
+                q: "Protokol yang digunakan untuk transfer file adalah?",
+                options: ["SMTP", "FTP", "POP3", "SNMP"],
+                correct: 1
+            },
+            {
+                q: "Apa kepanjangan dari URL?",
+                options: ["Uniform Resource Locator", "Universal Resource Link", "Unified Request Location", "Uniform Retrieval Language"],
+                correct: 0
+            },
+            {
+                q: "Subnet mask default untuk kelas B adalah?",
+                options: ["255.0.0.0", "255.255.0.0", "255.255.255.0", "255.255.255.255"],
+                correct: 1
+            },
+            {
+                q: "Perangkat yang bekerja di layer 2 (Data Link) OSI adalah?",
+                options: ["Router", "Switch", "Repeater", "Gateway"],
+                correct: 1
+            },
+            {
+                q: "Protokol yang menjamin pengiriman data sampai tujuan adalah?",
+                options: ["UDP", "TCP", "ICMP", "ARP"],
+                correct: 1
+            },
+            {
+                q: "Port default untuk protokol HTTPS adalah?",
+                options: ["80", "443", "8080", "3389"],
+                correct: 1
+            },
+            {
+                q: "Teknologi nirkabel yang umum digunakan untuk jaringan lokal adalah?",
+                options: ["Bluetooth", "WiFi", "NFC", "Zigbee"],
+                correct: 1
+            },
+            {
+                q: "Alamat IP 127.0.0.1 digunakan untuk?",
+                options: ["Gateway default", "Broadcast", "Loopback/localhost", "DNS server"],
+                correct: 2
+            },
+            {
+                q: "Apa kepanjangan dari ISP?",
+                options: ["Internet Service Provider", "International System Protocol", "Internal Server Program", "Internet Security Protocol"],
+                correct: 0
+            },
+            {
+                q: "Firewall berfungsi untuk?",
+                options: ["Mempercepat koneksi internet", "Melindungi jaringan dari akses tidak sah", "Menghubungkan dua jaringan", "Menyimpan data website"],
+                correct: 1
+            }
+        ];
+
+        let answers = {};
+        let showResults = false;
+
+        function handleAnswer(questionIndex, optionIndex) {
+            if (!showResults) {
+                answers[questionIndex] = optionIndex;
+                renderQuiz();
+            }
+        }
+
+        function calculateScore() {
+            let correct = 0;
+            questions.forEach((q, idx) => {
+                if (answers[idx] === q.correct) correct++;
+            });
+            return correct;
+        }
+
+        function resetQuiz() {
+            answers = {};
+            showResults = false;
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            questions.forEach((question, qIdx) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+
+                const header = document.createElement('div');
+                header.className = 'question-header';
+                header.innerHTML = `
+                    <span class="question-number">${qIdx + 1}</span>
+                    <h3 class="question-text">${question.q}</h3>
+                `;
+
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+
+                question.options.forEach((option, oIdx) => {
+                    const isSelected = answers[qIdx] === oIdx;
+                    const isCorrect = oIdx === question.correct;
+                    const showCorrect = showResults && isCorrect;
+                    const showWrong = showResults && isSelected && !isCorrect;
+
+                    const button = document.createElement('button');
+                    button.className = 'option';
+                    
+                    if (showCorrect) button.classList.add('correct');
+                    else if (showWrong) button.classList.add('wrong');
+                    else if (isSelected) button.classList.add('selected');
+                    
+                    if (showResults) button.disabled = true;
+
+                    let iconHTML = '';
+                    if (showCorrect) {
+                        iconHTML = '<svg class="icon icon-check" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"/></svg>';
+                    } else if (showWrong) {
+                        iconHTML = '<svg class="icon icon-x" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 9l-6 6m0-6l6 6"/></svg>';
+                    }
+
+                    button.innerHTML = `
+                        <span class="option-text">${option}</span>
+                        ${iconHTML}
+                    `;
+
+                    button.onclick = () => handleAnswer(qIdx, oIdx);
+                    optionsDiv.appendChild(button);
+                });
+
+                card.appendChild(header);
+                card.appendChild(optionsDiv);
+                container.appendChild(card);
+            });
+
+            renderResultBox();
+        }
+
+        function renderResultBox() {
+            const resultBox = document.getElementById('result-box');
+            const answeredCount = Object.keys(answers).length;
+
+            if (!showResults) {
+                const isComplete = answeredCount === questions.length;
+                resultBox.innerHTML = `
+                    <button class="submit-btn ${isComplete ? 'active' : ''}" 
+                            ${!isComplete ? 'disabled' : ''} 
+                            onclick="submitQuiz()">
+                        ${isComplete ? 'Lihat Hasil' : `Jawab semua soal (${answeredCount}/20)`}
+                    </button>
+                `;
+            } else {
+                const score = calculateScore();
+                const percentage = Math.round((score / 20) * 100);
+                let message = '';
+                
+                if (score >= 18) message = '🎉 Sempurna!';
+                else if (score >= 15) message = '👏 Sangat Baik!';
+                else if (score >= 12) message = '👍 Baik!';
+                else if (score >= 10) message = '💪 Cukup, terus belajar!';
+                else message = '📚 Perlu belajar lebih banyak!';
+
+                resultBox.innerHTML = `
+                    <div class="result-content">
+                        <h2 class="result-title">Hasil Kuis</h2>
+                        <div class="result-score">${score}/20</div>
+                        <p class="result-percentage">Skor: ${percentage}%</p>
+                        <p class="result-message">${message}</p>
+                        <button class="reset-btn" onclick="resetQuiz()">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                            Coba Lagi
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function submitQuiz() {
+            if (Object.keys(answers).length === questions.length) {
+                showResults = true;
+                renderQuiz();
+            }
+        }
+
+        // Initialize
+        renderQuiz();
+    </script>
+</body>
+</html>

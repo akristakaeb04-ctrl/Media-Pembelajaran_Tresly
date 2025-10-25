@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluasi - Jaringan Komputer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(0,0,0,0.1);
+            animation: slideDown 0.8s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .nav-container {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .nav-btn:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            color: #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .card h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .info-box {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+        }
+        
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .timer-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 20px 0;
+            position: sticky;
+            top: 80px;
+            z-index: 50;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .timer {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .question-container {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 5px solid #667eea;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .question-number {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .question-text {
+            font-size: 1.1em;
+            color: #333;
+            margin: 15px 0 20px 0;
+            line-height: 1.6;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 15px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102,126,234,0.1), transparent);
+            transition: left 0.4s;
+        }
+        
+        .option:hover::before {
+            left: 100%;
+        }
+        
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateX(5px);
+        }
+        
+        .option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+        
+        .option.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            font-weight: bold;
+        }
+        
+        .option.correct {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+            animation: correctPulse 0.5s ease;
+        }
+        
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .option.incorrect {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+            animation: shake 0.5s ease;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .option-label {
+            font-weight: bold;
+            min-width: 30px;
+        }
+        
+        .btn-submit {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 30px auto;
+            display: block;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+        
+        .btn-submit:hover {
+            background: #764ba2;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102,126,234,0.6);
+        }
+        
+        .btn-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .result-container {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px 0;
+            text-align: center;
+            animation: zoomIn 0.8s ease-out;
+        }
+        
+        .result-container.show {
+            display: block;
+        }
+        
+        @keyframes zoomIn {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px auto;
+            box-shadow: 0 10px 30px rgba(102,126,234,0.4);
+            animation: rotateIn 1s ease-out;
+        }
+        
+        @keyframes rotateIn {
+            from {
+                transform: rotate(-180deg) scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: rotate(0) scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .score-text {
+            color: white;
+            font-size: 3em;
+            font-weight: bold;
+        }
+        
+        .result-message {
+            font-size: 1.5em;
+            margin: 20px 0;
+            color: #333;
+        }
+        
+        .result-details {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 1.1em;
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .btn-retry {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-retry:hover {
+            background: #218838;
+            transform: scale(1.05);
+        }
+        
+        .btn-home {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-home:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+        
+        .progress-bar {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+        
+        .question-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        
+        .nav-number {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .nav-number:hover {
+            border-color: #667eea;
+            transform: scale(1.1);
+        }
+        
+        .nav-number.answered {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #856404;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .timer {
+                font-size: 2em;
+            }
+            
+            .score-circle {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .score-text {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 Evaluasi Pembelajaran</h1>
+        <p>Ujian Akhir - Jaringan Komputer & Internet</p>
+    </div>
+
+    <div class="nav-container">
+        <a href="index.html" class="nav-btn">🏠 Beranda</a>
+        <a href="materi.html" class="nav-btn">📚 Materi</a>
+        <a href="game.html" class="nav-btn">🎮 Game</a>
+        <a href="tugas.html" class="nav-btn">📝 Tugas</a>
+        <a href="evaluasi.html" class="nav-btn" style="background: white; color: #667eea;">📊 Evaluasi</a>
+    </div>
+
+    <div class="container">
+        <!-- Intro Section -->
+        <div id="intro-section" class="card">
+            <h2>📋 Petunjuk Evaluasi</h2>
+            
+            <div class="info-box">
+                <h3>ℹ️ Informasi Ujian</h3>
+                <div class="info-item">
+                    <span><strong>Jumlah Soal:</strong></span>
+                    <span>20 Soal Pilihan Ganda</span>
+                </div>
+                <div class="info-item">
+                    <span><strong>Waktu:</strong></span>
+                    <span>30 Menit</span>
+                </div>
+                <div class="info-item">
+                    <span><strong>Nilai KKM:</strong></span>
+                    <span>75</span>
+                </div>
+                <div class="info-item">
+                    <span><strong>Skor per Soal:</strong></span>
+                    <span>5 Poin</span>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h3 style="margin-bottom: 10px;">⚠️ Perhatian!</h3>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li>Pastikan koneksi internet stabil</li>
+                    <li>Kerjakan dengan jujur tanpa bantuan</li>
+                    <li>Waktu akan berjalan otomatis setelah mulai</li>
+                    <li>Jawaban tidak bisa diubah setelah submit</li>
+                    <li>Jangan refresh halaman saat ujian berlangsung</li>
+                </ul>
+            </div>
+
+            <a href="soal.html" button class="btn-submit" onclick="startExam()">
+                🚀 Mulai Ujian Sekarang
+            </button></a>
+        </div>
+
+        <!-- Exam Section -->
+        <div id="exam-section" style="display: none;">
+            <div class="timer-box">
+                <div>⏱️ Sisa Waktu</div>
+                <div class="timer" id="timer">30:00</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📝 Soal Evaluasi</h2>
+                
+                <div class="question-nav" id="question-nav"></div>
+
+                <div id="questions-container"></div>
+
+                <button class="btn-submit" id="submit-btn" onclick="submitExam()">
+                    ✅ Kirim Jawaban
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Section -->
+        <div id="result-section" class="result-container">
+            <h2 style="color: #667eea; font-size: 2.5em;">🎉 Hasil Evaluasi</h2>
+            
+            <div class="score-circle">
+                <div class="score-text" id="final-score">0</div>
+            </div>
+            
+            <div class="result-message" id="result-message"></div>
+            
+            <div class="result-details">
+                <div class="detail-row">
+                    <span class="detail-label">Benar:</span>
+                    <span id="correct-count">0</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Salah:</span>
+                    <span id="wrong-count">0</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Tidak Dijawab:</span>
+                    <span id="unanswered-count">0</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Waktu Pengerjaan:</span>
+                    <span id="time-taken">0 menit</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Status:</span>
+                    <span id="status" style="font-weight: bold;"></span>
+                </div>
+            </div>
+
+            <div>
+                <button class="btn-retry" onclick="retryExam()">🔄 Ulangi Ujian</button>
+                <a href="index.html" class="btn-home">🏠 Kembali ke Beranda</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Apa kepanjangan dari LAN?",
+                options: [
+                    "Local Area Network",
+                    "Large Area Network",
+                    "Long Area Network",
+                    "Limited Area Network"
+                ],
+                correct: 0
+            },
+            {
+                question: "Topologi jaringan yang menggunakan satu kabel utama sebagai jalur komunikasi adalah...",
+                options: [
+                    "Topologi Star",
+                    "Topologi Bus",
+                    "Topologi Ring",
+                    "Topologi Mesh"
+                ],
+                correct: 1
+            },
+            {
+                question: "Perangkat yang berfungsi menghubungkan dua jaringan yang berbeda adalah...",
+                options: [
+                    "Hub",
+                    "Switch",
+                    "Router",
+                    "Repeater"
+                ],
+                correct: 2
+            },
+            {
+                question: "Protokol yang digunakan untuk mengirim email adalah...",
+                options: [
+                    "HTTP",
+                    "FTP",
+                    "SMTP",
+                    "DNS"
+                ],
+                correct: 2
+            },
+            {
+                question: "IP Address 192.168.1.1 termasuk dalam kelas...",
+                options: [
+                    "Kelas A",
+                    "Kelas B",
+                    "Kelas C",
+                    "Kelas D"
+                ],
+                correct: 2
+            },
+            {
+                question: "Perangkat yang berfungsi meneruskan paket data ke perangkat yang dituju berdasarkan MAC Address adalah...",
+                options: [
+                    "Router",
+                    "Switch",
+                    "Hub",
+                    "Modem"
+                ],
+                correct: 1
+            },
+            {
+                question: "Apa kepanjangan dari DNS?",
+                options: [
+                    "Domain Name System",
+                    "Dynamic Network System",
+                    "Data Network Service",
+                    "Digital Name Server"
+                ],
+                correct: 0
+            },
+            {
+                question: "Port default untuk protokol HTTP adalah...",
+                options: [
+                    "21",
+                    "25",
+                    "80",
+                    "443"
+                ],
+                correct: 2
+            },
+            {
+                question: "Jaringan yang mencakup area geografis yang luas (antar kota/negara) disebut...",
+                options: [
+                    "LAN",
+                    "MAN",
+                    "WAN",
+                    "PAN"
+                ],
+                correct: 2
+            },
+            {
+                question: "Lapisan OSI yang bertanggung jawab untuk routing adalah...",
+                options: [
+                    "Physical Layer",
+                    "Data Link Layer",
+                    "Network Layer",
+                    "Transport Layer"
+                ],
+                correct: 2
+            },
+            {
+                question: "Perangkat keamanan jaringan yang memfilter lalu lintas data adalah...",
+                options: [
+                    "Switch",
+                    "Router",
+                    "Firewall",
+                    "Gateway"
+                ],
+                correct: 2
+            },
+            {
+                question: "Protokol yang digunakan untuk transfer file adalah...",
+                options: [
+                    "HTTP",
+                    "FTP",
+                    "SMTP",
+                    "POP3"
+                ],
+                correct: 1
+            },
+            {
+                question: "Teknologi yang memungkinkan akses jaringan secara aman melalui internet adalah...",
+                options: [
+                    "Proxy",
+                    "VPN",
+                    "NAT",
+                    "DHCP"
+                ],
+                correct: 1
+            },
+            {
+                question: "Subnet mask default untuk IP kelas C adalah...",
+                options: [
+                    "255.0.0.0",
+                    "255.255.0.0",
+                    "255.255.255.0",
+                    "255.255.255.255"
+                ],
+                correct: 2
+            },
+            {
+                question: "Model referensi jaringan yang memiliki 7 lapisan adalah...",
+                options: [
+                    "TCP/IP",
+                    "OSI",
+                    "IEEE",
+                    "CCNA"
+                ],
+                correct: 1
+            },
+            {
+                question: "Kabel jaringan yang paling umum digunakan untuk jaringan LAN adalah...",
+                options: [
+                    "Coaxial",
+                    "Fiber Optic",
+                    "Twisted Pair (UTP)",
+                    "Serial"
+                ],
+                correct: 2
+            },
+            {
+                question: "Protokol yang memberikan IP Address secara otomatis adalah...",
+                options: [
+                    "DNS",
+                    "DHCP",
+                    "NAT",
+                    "ARP"
+                ],
+                correct: 1
+            },
+            {
+                question: "Topologi yang paling tahan terhadap kerusakan karena setiap node memiliki jalur alternatif adalah...",
+                options: [
+                    "Bus",
+                    "Star",
+                    "Ring",
+                    "Mesh"
+                ],
+                correct: 3
+            },
+            {
+                question: "Alamat IP yang digunakan untuk loopback testing adalah...",
+                options: [
+                    "192.168.1.1",
+                    "127.0.0.1",
+                    "10.0.0.1",
+                    "172.16.0.1"
+                ],
+                correct: 1
+            },
+            {
+                question: "Enkripsi yang paling aman untuk jaringan WiFi adalah...",
+                options: [
+                    "WEP",
+                    "WPA",
+                    "WPA2",
+                    "Open"
+                ],
+                correct: 2
+            }
+        ];
+
+        let currentAnswers = [];
+        let timerInterval;
+        let timeLeft = 1800; // 30 minutes in seconds
+        let startTime;
+
+        function startExam() {
+            document.getElementById('intro-section').style.display = 'none';
+            document.getElementById('exam-section').style.display = 'block';
+            
+            renderQuestions();
+            renderQuestionNav();
+            startTimer();
+            startTime = Date.now();
+            
+            window.scrollTo(0, 0);
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-container';
+                questionDiv.id = `question-${index}`;
+                
+                questionDiv.innerHTML = `
+                    <div class="question-number">Soal ${index + 1}</div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options-container">
+                        ${q.options.map((option, optIndex) => `
+                            <label class="option" id="option-${index}-${optIndex}">
+                                <input type="radio" name="question-${index}" value="${optIndex}" 
+                                    onchange="selectAnswer(${index}, ${optIndex})">
+                                <span class="option-label">${String.fromCharCode(65 + optIndex)}.</span>
+                                <span>${option}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+                
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function renderQuestionNav() {
+            const nav = document.getElementById('question-nav');
+            nav.innerHTML = '<div style="width: 100%; text-align: center; margin-bottom: 10px; font-weight: bold; color: #667eea;">Navigasi Soal</div>';
+            
+            questions.forEach((q, index) => {
+                const navItem = document.createElement('div');
+                navItem.className = 'nav-number';
+                navItem.id = `nav-${index}`;
+                navItem.textContent = index + 1;
+                navItem.onclick = () => scrollToQuestion(index);
+                nav.appendChild(navItem);
+            });
+        }
+
+        function scrollToQuestion(index) {
+            const question = document.getElementById(`question-${index}`);
+            question.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function selectAnswer(questionIndex, optionIndex) {
+            currentAnswers[questionIndex] = optionIndex;
+            
+            // Update option styling
+            const questionDiv = document.getElementById(`question-${questionIndex}`);
+            questionDiv.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            document.getElementById(`option-${questionIndex}-${optionIndex}`).classList.add('selected');
+            
+            // Update navigation
+            document.getElementById(`nav-${questionIndex}`).classList.add('answered');
+            
+            // Update progress
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const answered = currentAnswers.filter(a => a !== undefined).length;
+            const percentage = (answered / questions.length) * 100;
+            document.getElementById('progress').style.width = percentage + '%';
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                
+                document.getElementById('timer').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert('⏰ Waktu Habis! Jawaban akan dikumpulkan otomatis.');
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function submitExam() {
+            if (currentAnswers.filter(a => a !== undefined).length < questions.length) {
+                if (!confirm('Masih ada soal yang belum dijawab. Yakin ingin mengumpulkan?')) {
+                    return;
+                }
+            }
+            
+            clearInterval(timerInterval);
+            
+            // Calculate results
+            let correct = 0;
+            let wrong = 0;
+            let unanswered = 0;
+            
+            questions.forEach((q, index) => {
+                const answer = currentAnswers[index];
+                
+                if (answer === undefined) {
+                    unanswered++;
+                } else if (answer === q.correct) {
+                    correct++;
+                    document.getElementById(`option-${index}-${answer}`).classList.add('correct');
+                } else {
+                    wrong++;
+                    document.getElementById(`option-${index}-${answer}`).classList.add('incorrect');
+                    document.getElementById(`option-${index}-${q.correct}`).classList.add('correct

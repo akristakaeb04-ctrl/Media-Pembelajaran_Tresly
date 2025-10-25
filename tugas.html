@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas - Jaringan Komputer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(0,0,0,0.1);
+            animation: slideDown 0.8s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .nav-container {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .nav-btn:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            color: #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .card h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .tugas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .tugas-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: slideIn 0.6s ease-out both;
+            animation-delay: calc(var(--i) * 0.15s);
+        }
+        
+        .tugas-card:nth-child(1) { --i: 1; }
+        .tugas-card:nth-child(2) { --i: 2; }
+        .tugas-card:nth-child(3) { --i: 3; }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .tugas-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        .tugas-card .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .tugas-card h3 {
+            font-size: 1.5em;
+            margin: 15px 0;
+        }
+        
+        .tugas-card .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-top: 10px;
+        }
+        
+        .detail-section {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .detail-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .question-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+            animation: slideInRight 0.6s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .question-box h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .answer-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        .answer-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+        
+        textarea.answer-input {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn-submit {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 20px 10px 20px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-submit:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+        
+        .btn-back {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+        
+        .btn-back:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        .success-message {
+            background: #28a745;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            display: none;
+            animation: bounceIn 0.8s ease-out;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .diagram-area {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            min-height: 200px;
+            border: 2px dashed #ccc;
+            text-align: center;
+            color: #666;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .checkbox-item:hover {
+            background: #f0f4ff;
+            transform: translateX(5px);
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .tips-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #856404;
+        }
+        
+        .tips-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .tugas-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📝 Tugas Pembelajaran</h1>
+        <p>Kerjakan tugas-tugas berikut untuk memperdalam pemahamanmu!</p>
+    </div>
+
+    <div class="nav-container">
+        <a href="index.html" class="nav-btn">🏠 Beranda</a>
+        <a href="materi.html" class="nav-btn">📚 Materi</a>
+        <a href="game.html" class="nav-btn">🎮 Game</a>
+        <a href="tugas.html" class="nav-btn" style="background: white; color: #667eea;">📝 Tugas</a>
+        <a href="evaluasi.html" class="nav-btn">📊 Evaluasi</a>
+    </div>
+
+    <div class="container">
+        <!-- Main Menu -->
+        <div id="tugas-menu" class="card">
+            <h2>📋 Pilih Tugas</h2>
+            <p style="text-align: center; margin-bottom: 30px;">
+                Terdapat 3 tugas yang harus kamu kerjakan. Setiap tugas dirancang untuk menguji pemahamanmu tentang materi yang telah dipelajari.
+            </p>
+            
+            <div class="tugas-grid">
+                <div class="tugas-card" onclick="showTugas('tugas1')">
+                    <div class="icon">📡</div>
+                    <h3>Tugas 1</h3>
+                    <p>Analisis Topologi Jaringan</p>
+                    <span class="badge">⏱️ 30 menit</span>
+                </div>
+                
+                <div class="tugas-card" onclick="showTugas('tugas2')">
+                    <div class="icon">🔌</div>
+                    <h3>Tugas 2</h3>
+                    <p>Perangkat & Protokol</p>
+                    <span class="badge">⏱️ 25 menit</span>
+                </div>
+                
+                <div class="tugas-card" onclick="showTugas('tugas3')">
+                    <div class="icon">🔒</div>
+                    <h3>Tugas 3</h3>
+                    <p>Studi Kasus Keamanan</p>
+                    <span class="badge">⏱️ 35 menit</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tugas 1 -->
+        <div id="tugas1" class="detail-section card">
+            <button class="btn-back" onclick="backToMenu()">← Kembali ke Menu</button>
+            <h2>📡 Tugas 1: Analisis Topologi Jaringan</h2>
+            
+            <div class="tips-box">
+                <h4>💡 Tips Pengerjaan:</h4>
+                <p>Perhatikan karakteristik setiap topologi dan pikirkan kelebihan serta kekurangannya dalam skenario yang diberikan.</p>
+            </div>
+
+            <div class="question-box">
+                <h4>Soal 1: Identifikasi Topologi</h4>
+                <p>Sebuah kantor memiliki 10 komputer yang terhubung melalui satu kabel utama secara berurutan. Jika salah satu bagian kabel putus, maka seluruh jaringan akan terputus.</p>
+                <p><strong>Pertanyaan:</strong> Topologi apa yang digunakan kantor tersebut? Jelaskan alasanmu!</p>
+                <textarea class="answer-input" id="t1-q1" placeholder="Tulis jawabanmu di sini..."></textarea>
+            </div>
+
+            <div class="question-box">
+                <h4>Soal 2: Perbandingan Topologi</h4>
+                <p>Lengkapi tabel perbandingan berikut (tulis dalam format teks):</p>
+                <textarea class="answer-input" id="t1-q2" placeholder="Contoh:
+Topologi Bus:
+- Kelebihan: Murah, mudah dipasang
+- Kekurangan: Jika kabel utama putus, seluruh jaringan mati
+- Contoh penggunaan: Jaringan kecil dengan budget terbatas
+
+[Lanjutkan untuk topologi Star dan Ring]"></textarea>
+            </div>
+
+            <div class="question-box">
+                <h4>Soal 3: Studi Kasus</h4>
+                <p>Sebuah sekolah akan membangun jaringan komputer untuk 3 ruang komputer (masing-masing 20 PC) dan ruang guru (10 PC). Budget terbatas namun butuh jaringan yang stabil.</p>
+                <p><strong>Pertanyaan:</strong> Topologi apa yang kamu rekomendasikan? Berikan minimal 3 alasan!</p>
+                <textarea class="answer-input" id="t1-q3" placeholder="Jelaskan rekomendasi topologi dan alasanmu..."></textarea>
+            </div>
+
+            <div class="question-box">
+                <h4>Soal 4: Desain Jaringan Sederhana</h4>
+                <p>Gambarkan (deskripsikan dengan teks) rancangan jaringan untuk warnet dengan 15 PC client yang terhubung ke 1 server dan internet!</p>
+                <div class="diagram-area">
+                    <p style="color: #999;">Deskripsikan rancangan jaringan di bawah ini</p>
+                    <textarea class="answer-input" id="t1-q4" placeholder="Contoh:
+- 1 Modem untuk koneksi internet
+- 1 Router untuk...
+- 2 Switch masing-masing untuk...
+- 15 PC client terhubung ke...
+- 1 Server terhubung ke..."></textarea>
+                </div>
+            </div>
+
+            <button class="btn-submit" onclick="submitTugas('tugas1')">✅ Kirim Tugas 1</button>
+            <div id="success-tugas1" class="success-message">
+                <h3>🎉 Tugas Berhasil Dikumpulkan!</h3>
+                <p>Jawabanmu telah tersimpan. Silakan lanjut ke tugas berikutnya.</p>
+            </div>
+        </div>
+
+        <!-- Tugas 2 -->
+        <div id="tugas2" class="detail-section card">
+            <button class="btn-back" onclick="backToMenu()">← Kembali ke Menu</button>
+            <h2>🔌 Tugas 2: Perangkat & Protokol Jaringan</h2>
+            
+            <div class="tips-box">
+                <h4>💡 Tips Pengerjaan:</h4>
+                <p>Pahami fungsi setiap perangkat dan protokol. Perhatikan perbedaan mendasar antara perangkat yang mirip.</p>
+            </div>
+
+            <div class="question-box">
+                <h4>Soal 1: Fungsi Perangkat</h4>
+                <p>Jelaskan perbedaan fungsi antara Hub, Switch, dan Router! Berikan contoh kapan masing-masing perangkat digunakan.</p>
+                <textarea class="answer-input" id="t2-q1" placeholder="Jelaskan perbedaan ketiga perangkat..."></textarea>
+            </div>
+
+            <div class="question-box">
+                <h4>Soal 2: Protokol TCP/IP</h4>
+                <p>Model TCP/IP terdiri dari 4 layer. Sebutkan dan jelaskan fungsi masing-masing layer!</p>
+                <textarea class="answer-input" id="t2-q2" placeholder="Layer 1: ...
+Layer 2: ...
+(dan seterusnya)"></textarea>
+            </div>
+
+            <div class="question-box">
+                <h4>Soal 3: Pilih Perangkat yang Tepat</h4>
+                <p>Untuk setiap skenario berikut, pilih perangkat yang paling tepat:</p>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="scenario1" value="router">
+                        <label for="scenario1">Menghubungkan 2 jaringan berbeda (LAN dengan WAN)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="scenario2" value="switch">
+                        <label for="scenario2">Menghubungkan banyak komputer dalam satu ruangan secara efisien</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="scenario3" value="modem">
+                        <label for="scenario3">Mengubah sinyal analog dari ISP menjadi digital</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="scenario4" value="firewall">
+                        <label for="scenario4">Melindungi jaringan dari akses tidak sah</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <h4>Soal 4: Protokol dan Penggunaannya</h4>
+                <p>Cocokkan protokol dengan fungsinya (tulis dalam bentuk pasangan):</p>
+                <p style="margin: 10px 0;">
+                    Protokol: HTTP, FTP, SMTP, DNS, DHCP<br>
+                    Fungsi: Transfer file, Email, Web browsing, Translasi domain, Auto IP assignment
+                </p>
+                <textarea class="answer-input" id="t2-q4" placeholder="Contoh:
+HTTP - Web browsing
+FTP - ...
+(lanjutkan)"></textarea>
+            </div>
+
+            <div class="question-box">
+                <h4>Soal 5: Kasus Troubleshooting</h4>
+                <p>Seorang user tidak bisa mengakses internet meskipun kabel sudah terpasang. Lampu indikator di NIC menyala, tapi tidak bisa ping ke gateway. Apa kemungkinan masalahnya dan bagaimana solusinya?</p>
+                <textarea class="answer-input" id="t2-q5" placeholder="Analisis masalah dan berikan solusi..."></textarea>
+            </div>
+
+            <button class="btn-submit" onclick="submitTugas('tugas2')">✅ Kirim Tugas 2</button>
+            <div id="success-tugas2" class="success-message">
+                <h3>🎉 Tugas Berhasil Dikumpulkan!</h3>
+                <p>Jawabanmu telah tersimpan. Silakan lanjut ke tugas berikutnya.</p>
+            </div>
+        </div>
+
+        <!-- Tugas 3 -->
+        <div id="tugas3" class="detail-section card">
+            <button class="btn-back" onclick="backToMenu()">← Kembali ke Menu</button>
+            <h2>🔒 Tugas 3: Studi Kasus Keamanan Jaringan</h2>
+            
+            <div class="tips-box">
+                <h4>💡 Tips Pengerjaan:</h4>
+                <p>Pikirkan berbagai ancaman keamanan dan bagaimana cara mengatasinya. Gunakan pengetahuan tentang enkripsi, firewall, dan best practices.</p>
+            </div>
+
+            <div class="question-box">
+                <h4>Soal 1: Identifikasi Ancaman</h4>
+                <p>Sebuah perusahaan e-commerce mengalami serangan. Website mereka di-redirect ke situs palsu yang mencuri data kartu kredit pelanggan.</p>
+                <p><strong>Pertanyaan:</strong></p>
+                <p>a) Jenis serangan apa ini?<br>
+                b) Bagaimana cara mencegahnya?<br>
+                c) Apa yang harus dilakukan perusahaan setelah serangan?</p>
+                <textarea class="answer-input" id="t3-q1" placeholder="Jawab a, b, dan c dengan lengkap..."></textarea>
+            </div>
+
+            <div class="question-box">
+                <h4>Soal 2: Desain Sistem Keamanan</h4>
+                <p>Rancang sistem keamanan untuk jaringan kantor yang memiliki:</p>
+                <ul style="margin: 15px 0 15px 25px; color: #555;">
+                    <li>50 komputer karyawan</li>
+                    <li>5 server (database, email, web, file server)</li>
+                    <li>Akses internet untuk semua karyawan</li>
+                    <li>Data sensitif perusahaan</li>
+                </ul>
+                <p><strong>Yang harus dijelaskan:</strong></p>
+                <p>- Perangkat keamanan yang diperlukan<br>
+                - Pembagian network (segmentasi)<br>
+                - Kebijakan akses<br>
+                - Sistem backup</p>
+                <textarea class="answer-input" id="t3-q2" placeholder="Jelaskan rancangan sistem keamanan secara detail..."></textarea>
+            </div>
+
+            <div class="question-box">
+                <h4>Soal 3: Password & Enkripsi</h4>
+                <p>Jelaskan mengapa password berikut ini lemah dan buatkan alternatif password yang kuat:</p>
+                <p style="background: #f0f0f0; padding: 10px; border-radius: 5px; color: #333; margin: 10px 0;">
+                    Password lemah: "admin123", "password", "12345678"
+                </p>
+                <textarea class="answer-input" id="t3-q3" placeholder="Jelaskan kelemahan dan berikan contoh password kuat..."></textarea>
+            </div>
+
+            <div class="question-box">
+                <h4>Soal 4: VPN dan Remote Access</h4>
+                <p>Perusahaan ingin karyawan bisa bekerja dari rumah dengan aman. Jelaskan bagaimana VPN bisa membantu dan apa saja yang perlu diperhatikan!</p>
+                <textarea class="answer-input" id="t3-q4" placeholder="Jelaskan konsep VPN dan implementasinya untuk remote work..."></textarea>
+            </div>
+
+            <div class="question-box">
+                <h4>Soal 5: Kebijakan Keamanan</h4>
+                <p>Buatlah 10 aturan keamanan jaringan untuk karyawan di sebuah perusahaan!</p>
+                <textarea class="answer-input" id="t3-q5" placeholder="Contoh:
+1. Jangan membuka email dari pengirim tidak dikenal
+2. Selalu logout setelah selesai bekerja
+3. ...
+(lanjutkan hingga 10 aturan)"></textarea>
+            </div>
+
+            <button class="btn-submit" onclick="submitTugas('tugas3')">✅ Kirim Tugas 3</button>
+            <div id="success-tugas3" class="success-message">
+                <h3>🎉 Semua Tugas Selesai!</h3>
+                <p>Selamat! Kamu telah menyelesaikan semua tugas pembelajaran.</p>
+                <button class="btn-submit" style="margin-top: 15px;" onclick="window.location.href='evaluasi.html'">
+                    Lanjut ke Evaluasi →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTugas(tugasId) {
+            document.getElementById('tugas-menu').style.display = 'none';
+            document.getElementById(tugasId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function backToMenu() {
+            document.querySelectorAll('.detail-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('tugas-menu').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function submitTugas(tugasId) {
+            // Validasi input tidak kosong
+            const section = document.getElementById(tugasId);
+            const inputs = section.querySelectorAll('.answer-input');
+            let allFilled = true;
+
+            inputs.forEach(input => {
+                if (input.value.trim() === '') {
+                    allFilled = false;
+                    input.style.borderColor = '#dc3545';
+                } else {
+                    input.style.borderColor = '#e0e0e0';
+                }
+            });
+
+            if (!allFilled) {
+                alert('⚠️ Mohon isi semua jawaban sebelum mengirim!');
+                return;
+            }
+
+            // Simpan jawaban (dalam implementasi nyata, kirim ke server)
+            const answers = {};
+            inputs.forEach((input, index) => {
+                answers[`q${index + 1}`] = input.value;
+            });
+            
+            // Simulasi penyimpanan
+            const tugasNumber = tugasId.replace('tugas', '');
+            const savedData = {
+                tugas: tugasNumber,
+                timestamp: new Date().toLocaleString('id-ID'),
+                answers: answers
+            };
+            
+            // Simpan ke session/local storage (opsional)
+            console.log('Tugas tersimpan:', savedData);
+
+            // Tampilkan pesan sukses
+            const successMsg = document.getElementById(`success-${tugasId}`);
+            successMsg.classList.add('show');
+
+            // Disable submit button
+            event.target.disabled = true;
+            event.target.textContent = '✓ Tugas Sudah Dikirim';
+            event.target.style.background = '#28a745';
+
+            // Scroll ke pesan sukses
+            successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Reset border color saat mulai mengetik
+        document.addEventListener('DOMContentLoaded', function() {
+            const allInputs = document.querySelectorAll('.answer-input');
+            allInputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    this.style.borderColor = '#e0e0e0';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
